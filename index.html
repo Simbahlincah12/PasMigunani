@@ -2980,17 +2980,6 @@ function createJsonResponse(obj) {
                     }
                 }
 
-                const rawTrx = localStorage.getItem(STORAGE_KEYS.transaksi);
-                if (rawTrx) {
-                    const parsedTrx = JSON.parse(rawTrx);
-                    if (Array.isArray(parsedTrx)) {
-                        state.transaksi = parsedTrx.filter(t => {
-                            const per = clampPeriodeKe2026(t && t.tanggal ? t.tanggal.slice(0, 7) : t && t.periode);
-                            return per >= '2026-01';
-                        });
-                    }
-                }
-
                 const rawConfig = localStorage.getItem(STORAGE_KEYS.config);
                 if (rawConfig) {
                     const parsedConfig = JSON.parse(rawConfig);
