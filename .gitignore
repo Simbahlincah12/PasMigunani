@@ -1,0 +1,6 @@
+# Data pribadi jangan masuk repositori
+cadangan-*.json
+*.xlsx
+*.csv
+.DS_Store
+Thumbs.db
