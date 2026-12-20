@@ -1,0 +1,251 @@
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .surface-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .dark .surface-card {
+            background: rgba(15, 23, 42, 0.92);
+            border-color: rgba(30, 41, 59, 0.95);
+            box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+        }
+        .surface-card-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+        .logo-glow-login {
+            box-shadow:
+                0 0 0 3px rgba(255, 255, 255, 0.92),
+                0 0 24px rgba(16, 185, 129, 0.65),
+                0 0 44px rgba(45, 212, 191, 0.42);
+            filter: drop-shadow(0 6px 14px rgba(6, 78, 59, 0.35));
+            transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+        }
+        .logo-glow-login:hover {
+            transform: scale(1.05);
+            box-shadow:
+                0 0 0 3px rgba(255, 255, 255, 1),
+                0 0 30px rgba(16, 185, 129, 0.85),
+                0 0 54px rgba(52, 211, 153, 0.55);
+        }
+        .dark .logo-glow-login {
+            box-shadow:
+                0 0 0 2px rgba(52, 211, 153, 0.75),
+                0 0 26px rgba(16, 185, 129, 0.55),
+                0 0 46px rgba(20, 184, 166, 0.32);
+        }
+        .logo-glow-header {
+            box-shadow:
+                0 0 0 2px rgba(16, 185, 129, 0.35),
+                0 0 16px rgba(16, 185, 129, 0.45);
+        }
+        .periode-select-sharp {
+            background-color: #047857;
+            color: #ffffff;
+            border: 1px solid #065f46;
+            font-weight: 800;
+        }
+        .periode-select-sharp option {
+            background-color: #ffffff;
+            color: #064e3b;
+            font-weight: 700;
+        }
+        .dark .periode-select-sharp {
+            background-color: #059669;
+            color: #ffffff;
+            border-color: #34d399;
+        }
+        .dark .periode-select-sharp option {
+            background-color: #0f172a;
+            color: #ecfdf5;
+            font-weight: 700;
+        }
+        #outer-login-screen.hidden,
+        #app-shell.hidden {
+            display: none !important;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: #0f172a !important; }
+            .print-full { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+        }
+    
+        /* =====================================================================
+           LAPISAN PENYEMPURNAAN TAMPILAN (logika aplikasi tidak diubah)
+           Arah: kertas hijau-sage yang tenang, hijau tua sebagai identitas,
+           tipografi lebih terbaca, kartu datar tanpa efek berlebihan.
+           ===================================================================== */
+        :root {
+            --kertas: #f3f5ef;
+            --kertas-dalam: #eaeee4;
+            --garis: #dde3d4;
+            --tinta: #18241d;
+            --hijau-tua: #0f3d2e;
+            --hijau: #1f6b4f;
+            --radius: 16px;
+        }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        html body, body.bg-slate-50 {
+            background-color: var(--kertas);
+            color: var(--tinta);
+            font-variant-numeric: tabular-nums;
+            text-rendering: optimizeLegibility;
+            line-height: 1.55;
+        }
+        html.dark body, body.dark, .dark body.bg-slate-50 { background-color: #0b110e; color: #e7efe9; }
+        /* Nuansa hijau pada mode malam agar tidak terasa abu-abu dingin */
+        .dark .dark\:bg-slate-950.dark\:bg-slate-950 { background-color: #0b110e; }
+        .dark .dark\:bg-slate-900.dark\:bg-slate-900 { background-color: #111a16; }
+        .dark .dark\:bg-slate-800.dark\:bg-slate-800 { background-color: #18241e; }
+        .dark .dark\:border-slate-800.dark\:border-slate-800 { border-color: #203129; }
+        .dark .dark\:border-slate-700.dark\:border-slate-700 { border-color: #2b3f34; }
+        .border-slate-200.border-slate-200 { border-color: var(--garis); }
+        .border-slate-100.border-slate-100 { border-color: #e7ecdf; }
+
+        /* Teks kecil dinaikkan sedikit agar nyaman dibaca */
+        main .text-xs { font-size: 0.8125rem; line-height: 1.25rem; }
+
+        /* Header: kaca tipis, rapat, tetap menempel */
+        body header.sticky {
+            background: rgba(251, 252, 248, 0.86);
+            -webkit-backdrop-filter: saturate(160%) blur(14px);
+            backdrop-filter: saturate(160%) blur(14px);
+            border-bottom: 1px solid var(--garis);
+            box-shadow: none;
+        }
+        .dark body header.sticky, .dark header.sticky { background: rgba(12, 19, 15, 0.86); border-bottom-color: #203129; }
+        #header-logo-frame { border-radius: 14px; box-shadow: 0 0 0 1px var(--garis); }
+        header h1 > span:first-child { letter-spacing: -0.02em; }
+        header h1 > span:nth-child(2) { font-weight: 600; color: #4b5b52; max-width: 34rem; line-height: 1.3; }
+        .dark header h1 > span:nth-child(2) { color: #9db1a5; }
+
+        /* Navigasi tab: tab aktif jelas, bukan sekadar garis bawah */
+        .main-tab-btn { border-radius: 12px 12px 0 0; padding-top: .65rem; padding-bottom: .65rem; }
+        .main-tab-btn.border-emerald-600 { background: linear-gradient(to top, rgba(31,107,79,.10), rgba(31,107,79,0)); border-bottom-width: 3px; }
+        .main-tab-btn:not(.border-emerald-600):hover { background: rgba(31,107,79,.05); }
+        nav[aria-label="Navigasi Utama"] { scrollbar-width: none; }
+        nav[aria-label="Navigasi Utama"]::-webkit-scrollbar { display: none; }
+
+        /* Kartu: datar, garis halus, tanpa melayang */
+        .surface-card {
+            background: #fcfdf9;
+            border: 1px solid var(--garis);
+            border-radius: var(--radius);
+            box-shadow: 0 1px 0 rgba(15, 61, 46, 0.04);
+        }
+        .dark .surface-card { background: #111a16; border-color: #203129; box-shadow: none; }
+        .surface-card-lift:hover { transform: none; box-shadow: 0 1px 0 rgba(15, 61, 46, 0.04); border-color: rgba(31, 107, 79, .55); }
+        .dark .surface-card-lift:hover { border-color: rgba(52, 211, 153, .5); }
+        main .rounded-2xl { border-radius: var(--radius); }
+        main .rounded-3xl { border-radius: 22px; }
+
+        /* Banner utama dashboard: hijau pekat dengan pola titik halus */
+        #tab-panel-dashboard > div:first-child {
+            background-image: linear-gradient(115deg, #0b3226 0%, #14523d 55%, #1d6b52 100%);
+            border-color: rgba(167, 243, 208, .14);
+            box-shadow: none;
+        }
+        #tab-panel-dashboard > div:first-child::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background-image: radial-gradient(rgba(255,255,255,.14) 1px, transparent 1.3px);
+            background-size: 18px 18px;
+            -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 100%);
+            mask-image: linear-gradient(100deg, transparent 35%, #000 100%);
+        }
+        #tab-panel-dashboard > div:first-child h2 { letter-spacing: -0.025em; }
+
+        /* Label kecil di kartu ringkasan: tanpa huruf kapital semua */
+        .surface-card p.uppercase { text-transform: none; letter-spacing: 0; font-size: .8125rem; font-weight: 700; color: #5d6d63; }
+        .dark .surface-card p.uppercase { color: #8fa498; }
+
+        /* Tabel */
+        main table { border-collapse: separate; border-spacing: 0; }
+        main table thead th {
+            background: var(--kertas-dalam); color: #3d4d43; font-weight: 700;
+            border-bottom: 1px solid var(--garis); white-space: nowrap;
+        }
+        .dark main table thead th { background: #16221c; color: #b5c7bb; border-bottom-color: #203129; }
+        main table tbody tr { transition: background-color .15s ease; }
+        main table tbody tr:hover { background: rgba(31, 107, 79, .06); }
+        main table tbody td { border-color: #e7ecdf; }
+        .dark main table tbody td { border-color: #1b2a22; }
+        main .overflow-x-auto { scrollbar-width: thin; }
+
+        /* Isian formulir */
+        body input:not([type=checkbox]):not([type=radio]):not([type=range]),
+        body select, body textarea {
+            border-radius: 12px;
+            transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+        }
+        main input:not([type=checkbox]):not([type=radio]):focus,
+        main select:focus, main textarea:focus,
+        [id^="modal-"] input:focus, [id^="modal-"] select:focus, [id^="modal-"] textarea:focus {
+            outline: none; border-color: var(--hijau); box-shadow: 0 0 0 3px rgba(31, 107, 79, .18);
+        }
+        input[type=checkbox], input[type=radio] { accent-color: var(--hijau); }
+        :focus-visible { outline: 2px solid #1f9d6e; outline-offset: 2px; }
+        button { -webkit-tap-highlight-color: transparent; }
+        button:active:not(:disabled) { transform: translateY(1px); }
+        button:disabled { opacity: .55; cursor: not-allowed; }
+
+        /* Layar masuk */
+        #outer-login-screen { background-image: linear-gradient(160deg, #082a20 0%, #0f3d2e 50%, #17604a 100%); }
+        .dark #outer-login-screen { background-image: linear-gradient(160deg, #060c09 0%, #0b1a14 55%, #0f2a20 100%); }
+        #outer-login-screen > div.z-10 {
+            max-width: 400px !important;
+            background: #fbfcf8; background-image: none;
+            border-radius: 24px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55);
+            --tw-ring-color: rgba(255,255,255,.35);
+        }
+        .dark #outer-login-screen > div.z-10 { background: #111a16; }
+        #outer-login-screen input { font-size: 0.8125rem; }
+        #login-logo-frame { border-radius: 20px; }
+
+        /* Jendela modal */
+        [id^="modal-"] > div { border-radius: 22px; box-shadow: 0 30px 70px -20px rgba(8, 30, 22, .5); }
+        [id^="modal-"] { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+        /* Toast */
+        #toast-container > * { border-radius: 14px; box-shadow: 0 12px 30px -10px rgba(8, 30, 22, .35); }
+        ::selection { background: #bfe8d3; color: #0b2a1f; }
+
+        @media (max-width: 640px) {
+            main { padding-left: 1rem; padding-right: 1rem; }
+            .main-tab-btn { padding-left: .8rem; padding-right: .8rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        }
+        @media print {
+            html body { background: #fff !important; }
+            .surface-card { background: #fff; }
+        }
+    
